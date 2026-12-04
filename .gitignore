@@ -1,0 +1,17 @@
+node_modules/
+dist/
+artifacts/
+test-results/
+playwright-report/
+*.pptx
+*.ppt
+*.pptm
+~$*
+.env
+.env.*
+!.env.example
+__pycache__/
+.DS_Store
+/.agents/
+/AGENTS.md
+/SKILLS.md
