@@ -74,8 +74,6 @@ button:disabled { cursor: default; }
 .tools, .arrows { display: flex; align-items: center; gap: clamp(5px, 1.2vw, 16px); }
 .tool, .context { border: 0; background: transparent; display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 6px 8px; border-radius: 6px; font-weight: 720; font-size: .88rem; }
 .tool:hover, .context:hover { background: #dcebf1; }
-.interact-tool { color: #fff; background: var(--accent); padding-inline: 12px; }
-.interact-tool:hover, .interact-tool:active { background: #104c62; }
 .stage {
   overflow: auto;
   overscroll-behavior: contain;
@@ -282,14 +280,6 @@ dialog::backdrop { background: #10233ccc; }
 .overview-list a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 7px; border-bottom: 1px solid var(--line); line-height: 1.24; text-decoration: none; }
 .overview-list a:hover, .overview-list a[aria-current="page"] { background: #dfedf3; }
 .overview-list a span { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 800; }
-.interaction-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 20px; margin: 0; padding: 14px 22px 22px; list-style: none; }
-.interaction-list a {
-  min-height: 74px; padding: 10px 5px; border-bottom: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none;
-}
-.interaction-list a:hover, .interaction-list a:active { background: #dfedf3; }
-.interaction-list small { display: block; color: var(--muted); margin-top: 4px; font-size: .87rem; line-height: 1.35; }
-.interaction-list svg { color: var(--accent); }
 .zoom-dialog { width: min(95vw, 1250px); text-align: center; }
 .zoom-dialog > button { position: sticky; margin: 9px 9px 0 auto; top: 9px; background: var(--white); z-index: 1; }
 .zoom-dialog > img { display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh; margin: 0 auto 15px; object-fit: contain; }
@@ -305,7 +295,6 @@ dialog::backdrop { background: #10233ccc; }
   .wordmark svg { width: 21px; height: 21px; }
   .tool { min-width: 43px; justify-content: center; }
   .tool span { display: none; }
-  .interact-tool span { display: inline; }
   .scene { justify-content: start; padding-block: 25px; }
   .opening, .split, .toc, .timeline, .timeline:has(> :nth-child(3)), .columns, .stats { grid-template-columns: minmax(0, 1fr); }
   .opening h1 { font-size: clamp(2.7rem, 10.4vw, 4.6rem); }
@@ -325,11 +314,8 @@ dialog::backdrop { background: #10233ccc; }
   .book-cover { width: min(88%, 330px); height: min(75%, 355px); }
   .book-controls { margin-top: 13px; flex-wrap: wrap; row-gap: 2px; }
   .book-close { position: static; flex-basis: 100%; }
-  .overview-list, .interaction-list { grid-template-columns: 1fr; }
+  .overview-list { grid-template-columns: 1fr; }
   .picture img { max-height: min(46vh, 430px); }
-}
-@media (max-width: 465px) {
-  .wordmark span { display: none; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .masthead, .dock { min-height: 51px; }
@@ -350,14 +336,12 @@ dialog::backdrop { background: #10233ccc; }
     <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></symbol>
-    <symbol id="i-touch" viewBox="0 0 24 24"><path d="M8 12V6a2 2 0 0 1 4 0v5l4 .8a3 3 0 0 1 2.4 3.2l-.4 3a3 3 0 0 1-3 2.6h-3a4 4 0 0 1-3-1.4l-3.4-4a1.8 1.8 0 0 1 2.4-2.5L9 14M4 6a6 6 0 0 1 2.4-4M15 2a6 6 0 0 1 1.8 4"/></symbol>
     <symbol id="i-mark" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20m-17-7 14 14m0-14L5 19"/><circle cx="12" cy="12" r="5"/></symbol>
   </svg>
   <div class="deck">
     <header class="masthead">
       <a class="wordmark" href="#slide-1" data-go="1" aria-label="Биология в профессиях. Первый слайд"><svg aria-hidden="true"><use href="#i-mark"></use></svg><span>Биология в профессиях</span></a>
       <div class="tools">
-        <button type="button" class="tool interact-tool" id="open-interactions" aria-controls="interactions" aria-haspopup="dialog" aria-label="Интерактив"><svg aria-hidden="true"><use href="#i-touch"></use></svg><span>Интерактив</span></button>
         <button type="button" class="tool" id="open-toc" aria-controls="overview" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-menu"></use></svg><span>Содержание</span></button>
         <button type="button" class="tool" id="fullscreen"><svg aria-hidden="true"><use href="#i-expand"></use></svg><span>На весь экран</span></button>
       </div>
@@ -377,10 +361,6 @@ dialog::backdrop { background: #10233ccc; }
   <dialog id="overview" aria-labelledby="overview-title">
     <header class="dialog-header"><h2 id="overview-title">Содержание</h2><button aria-label="Закрыть содержание" class="round" type="button" data-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button></header>
     <ol class="overview-list"><li><a href="#slide-1" data-go="1"><span>01</span>Врач-аллерголог</a></li><li><a href="#slide-2" data-go="2"><span>02</span>Содержание</a></li><li><a href="#slide-3" data-go="3"><span>03</span>Аллерголог и аллергология</a></li><li><a href="#slide-4" data-go="4"><span>04</span>Аллергия и аллергены</a></li><li><a href="#slide-5" data-go="5"><span>05</span>История аллергологии</a></li><li><a href="#slide-6" data-go="6"><span>06</span>История аллергологии</a></li><li><a href="#slide-7" data-go="7"><span>07</span>Виды аллергии</a></li><li><a href="#slide-8" data-go="8"><span>08</span>Пищевая аллергия</a></li><li><a href="#slide-9" data-go="9"><span>09</span>Бытовая аллергия</a></li><li><a href="#slide-10" data-go="10"><span>10</span>Пыльцевая аллергия</a></li><li><a href="#slide-11" data-go="11"><span>11</span>Лекарственная аллергия</a></li><li><a href="#slide-12" data-go="12"><span>12</span>Инсектная аллергия</a></li><li><a href="#slide-13" data-go="13"><span>13</span>Атопический дерматит</a></li><li><a href="#slide-14" data-go="14"><span>14</span>Аллергический ринит</a></li><li><a href="#slide-15" data-go="15"><span>15</span>Аллергический конъюнктивит</a></li><li><a href="#slide-16" data-go="16"><span>16</span>Крапивница</a></li><li><a href="#slide-17" data-go="17"><span>17</span>Бронхиальная астма</a></li><li><a href="#slide-18" data-go="18"><span>18</span>Отек Квинке</a></li><li><a href="#slide-19" data-go="19"><span>19</span>Анафилаксия</a></li><li><a href="#slide-20" data-go="20"><span>20</span>Как подготовиться к приему врача-аллерголога?</a></li><li><a href="#slide-21" data-go="21"><span>21</span>Функции врача и личностные качества</a></li><li><a href="#slide-22" data-go="22"><span>22</span>Как проходит прием врача аллерголога</a></li><li><a href="#slide-23" data-go="23"><span>23</span>Диагностика аллергии</a></li><li><a href="#slide-24" data-go="24"><span>24</span>Скарификационная проба</a></li><li><a href="#slide-25" data-go="25"><span>25</span>Аппликационные пробы</a></li><li><a href="#slide-26" data-go="26"><span>26</span>Достоинства и недостатки профессии</a></li><li><a href="#slide-27" data-go="27"><span>27</span>Аллерголог в цифрах</a></li><li><a href="#slide-28" data-go="28"><span>28</span>Глоссарий</a></li></ol>
-  </dialog>
-  <dialog id="interactions" aria-labelledby="interactions-title">
-    <header class="dialog-header"><h2 id="interactions-title">Интерактив</h2><button aria-label="Закрыть список" class="round" type="button" data-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button></header>
-    <ul class="interaction-list"><li><a href="#slide-5" data-go="5"><span><strong>Выбрать эпоху</strong><small>Откройте истории Менеса, Гиппократа и Авиценны</small></span><svg aria-hidden="true"><use href="#i-next"></use></svg></a></li><li><a href="#slide-7" data-go="7"><span><strong>Открыть виды аллергии</strong><small>Нажмите на одну из пяти иллюстраций</small></span><svg aria-hidden="true"><use href="#i-next"></use></svg></a></li><li><a href="#slide-9" data-go="9"><span><strong>Найти бытовые аллергены</strong><small>Выберите источник, чтобы рассмотреть иллюстрацию</small></span><svg aria-hidden="true"><use href="#i-next"></use></svg></a></li><li><a href="#slide-10" data-go="10"><span><strong>Открыть календарь цветения</strong><small>Нажмите на месяц, чтобы увидеть растения</small></span><svg aria-hidden="true"><use href="#i-next"></use></svg></a></li><li><a href="#slide-22" data-go="22"><span><strong>Пройти по шагам приёма</strong><small>Переключите сбор анамнеза, осмотр и исследования</small></span><svg aria-hidden="true"><use href="#i-next"></use></svg></a></li><li><a href="#slide-23" data-go="23"><span><strong>Рассмотреть методы диагностики</strong><small>Выберите анализ крови или кожные пробы</small></span><svg aria-hidden="true"><use href="#i-next"></use></svg></a></li><li><a href="#slide-27" data-go="27" data-open-panel=numbers-tab-1><span><strong>Проверить себя</strong><small>Откройте три вопроса по презентации</small></span><svg aria-hidden="true"><use href="#i-next"></use></svg></a></li><li><a href="#slide-28" data-go="28"><span><strong>Полистать глоссарий</strong><small>Откройте обложку и перелистните развороты</small></span><svg aria-hidden="true"><use href="#i-next"></use></svg></a></li></ul>
   </dialog>
   <dialog id="zoom" class="zoom-dialog" aria-label="Изображение">
     <button aria-label="Закрыть изображение" class="round" type="button" data-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
@@ -620,7 +600,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</script>
   const stage = get("stage");
   const slides = [...stage.querySelectorAll(".scene")];
   const toc = get("overview");
-  const interactions = get("interactions");
   const tocLinks = [...toc.querySelectorAll("[data-go]")];
   const zoom = get("zoom");
   const context = get("context");
@@ -843,7 +822,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</script>
       event.preventDefault();
       item.closest("dialog")?.close();
       navigate(Number(item.dataset.go), { focus: true });
-      if (item.dataset.openPanel) showActivityTab(get(item.dataset.openPanel));
     } else if (item.hasAttribute("data-zoom")) {
       openZoom(item);
     } else if (item.hasAttribute("data-turn")) {
@@ -871,11 +849,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</script>
     tocLinks[active - 1].focus({ preventScroll: true });
     tocLinks[active - 1].scrollIntoView({ block: "nearest", behavior: "instant" });
   });
-  get("open-interactions").addEventListener("click", () => {
-    interactions.showModal();
-    interactions.querySelector("[data-go]").focus({ preventScroll: true });
-  });
-  for (const dialog of [toc, interactions, zoom]) {
+  for (const dialog of [toc, zoom]) {
     dialog.addEventListener("click", event => {
       if (event.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
@@ -907,7 +881,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</script>
   });
 
   document.addEventListener("keydown", event => {
-    if (toc.open || interactions.open || zoom.open || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (toc.open || zoom.open || event.altKey || event.metaKey || event.ctrlKey) return;
     if (event.target.matches("[data-panel]")) {
       const tabs = [...event.target.parentElement.children];
       const index = tabs.indexOf(event.target);
